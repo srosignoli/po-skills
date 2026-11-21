@@ -1,0 +1,23 @@
+{
+  "name": "po-skills",
+  "owner": {
+    "name": "Simone"
+  },
+  "description": "Agent skills for SAFe Product Owners, Technical Product Owners, and Platform POs.",
+  "plugins": [
+    {
+      "name": "po-skills",
+      "source": "./",
+      "description": "Agent skills for SAFe Product Owners, Technical Product Owners, and Platform POs (wayfinding, grilling, domain & architecture seams, vertical story/enabler slicing, backlog triage, story acceptance).",
+      "category": "product",
+      "keywords": [
+        "product-owner",
+        "safe",
+        "technical-po",
+        "platform-po",
+        "grilling",
+        "vertical-slicing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "po-skills",
+  "version": "1.0.0",
+  "description": "Agent skills for SAFe Product Owners, Technical Product Owners, and Platform POs: wayfinding, product & architecture grilling, domain modeling, vertical story & enabler slicing, backlog triage, and two-axis story acceptance.",
+  "author": {
+    "name": "Simone"
+  },
+  "license": "MIT",
+  "keywords": [
+    "product-owner",
+    "technical-product-owner",
+    "safe",
+    "platform-engineering",
+    "grilling",
+    "domain-modeling",
+    "vertical-slicing",
+    "acceptance-criteria"
+  ],
+  "skills": [
+    "./skills/product/ask-po",
+    "./skills/product/setup-po-skills",
+    "./skills/product/wayfind-feature",
+    "./skills/product/grill-feature",
+    "./skills/product/to-feature-spec",
+    "./skills/product/to-stories",
+    "./skills/product/triage-backlog",
+    "./skills/product/accept-story",
+    "./skills/product/domain-modeling",
+    "./skills/product/architecture-seams",
+    "./skills/product/vertical-slicing",
+    "./skills/product/acceptance-criteria",
+    "./skills/product/prototype",
+    "./skills/product/research",
+    "./skills/product/wizard",
+    "./skills/productivity/grill-me",
+    "./skills/productivity/to-questionnaire",
+    "./skills/productivity/wait-what",
+    "./skills/productivity/handoff",
+    "./skills/productivity/grilling",
+    "./skills/productivity/writing-for-agents"
+  ]
+}

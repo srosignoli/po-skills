@@ -1,0 +1,19 @@
+{
+  "name": "po-skills",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Agent skills for SAFe Product Owners, Technical Product Owners, and Platform POs: wayfinding, domain & architecture grilling, vertical story/enabler slicing, backlog triage, and two-axis story acceptance.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/simone/po-skills"
+  },
+  "license": "MIT",
+  "scripts": {
+    "check-frontmatter": "node scripts/check-frontmatter.mjs",
+    "test": "node --test scripts/check-repo.test.mjs"
+  },
+  "devDependencies": {
+    "yaml": "^2.7.0"
+  }
+}
