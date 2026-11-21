@@ -70,3 +70,26 @@ test("all 7 model-invoked product skills exist and cover stream-aligned and plat
   assert.match(sliceText, /Enabler/i);
   assert.match(sliceText, /Platform/i);
 });
+
+test("setup-po-skills, ask-po, wayfind-feature, and grill-feature exist with tracker references", () => {
+  const userSkills = ["setup-po-skills", "ask-po", "wayfind-feature", "grill-feature"];
+  for (const name of userSkills) {
+    const p = join(root, "skills", "product", name, "SKILL.md");
+    assert.ok(existsSync(p), `Missing ${p}`);
+    const text = readFileSync(p, "utf8");
+    assert.match(text, /disable-model-invocation:\s*true/);
+  }
+  const refs = [
+    "jira.md",
+    "azure-devops.md",
+    "github-issues.md",
+    "local-markdown.md",
+    "triage-states.md",
+    "domain-and-nfr.md",
+  ];
+  for (const r of refs) {
+    const rp = join(root, "skills", "product", "setup-po-skills", "references", r);
+    assert.ok(existsSync(rp), `Missing reference template ${rp}`);
+  }
+});
+
