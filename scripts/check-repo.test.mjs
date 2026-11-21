@@ -44,3 +44,29 @@ test("all 6 productivity skills exist with correct invocation flags", () => {
     }
   }
 });
+
+test("all 7 model-invoked product skills exist and cover stream-aligned and platform modes", () => {
+  const skills = [
+    "domain-modeling",
+    "architecture-seams",
+    "vertical-slicing",
+    "acceptance-criteria",
+    "prototype",
+    "research",
+    "wizard",
+  ];
+  for (const name of skills) {
+    const p = join(root, "skills", "product", name, "SKILL.md");
+    assert.ok(existsSync(p), `Missing ${p}`);
+    const text = readFileSync(p, "utf8");
+    assert.doesNotMatch(text, /disable-model-invocation:\s*true/);
+  }
+  const archText = readFileSync(join(root, "skills/product/architecture-seams/SKILL.md"), "utf8");
+  assert.match(archText, /One-Way Door/i);
+  assert.match(archText, /Expand.Contract/i);
+  assert.match(archText, /Upstream OSS/i);
+
+  const sliceText = readFileSync(join(root, "skills/product/vertical-slicing/SKILL.md"), "utf8");
+  assert.match(sliceText, /Enabler/i);
+  assert.match(sliceText, /Platform/i);
+});
