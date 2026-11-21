@@ -23,3 +23,24 @@ test("plugin.json and marketplace.json exist and are valid JSON", () => {
   assert.equal(market.plugins[0].name, "po-skills");
   assert.equal(plugin.skills.length, 21);
 });
+
+test("all 6 productivity skills exist with correct invocation flags", () => {
+  const expected = [
+    { name: "grilling", userOnly: false },
+    { name: "writing-for-agents", userOnly: false },
+    { name: "grill-me", userOnly: true },
+    { name: "to-questionnaire", userOnly: true },
+    { name: "wait-what", userOnly: true },
+    { name: "handoff", userOnly: true },
+  ];
+  for (const item of expected) {
+    const p = join(root, "skills", "productivity", item.name, "SKILL.md");
+    assert.ok(existsSync(p), `Missing ${p}`);
+    const text = readFileSync(p, "utf8");
+    if (item.userOnly) {
+      assert.match(text, /disable-model-invocation:\s*true/);
+    } else {
+      assert.doesNotMatch(text, /disable-model-invocation:\s*true/);
+    }
+  }
+});
