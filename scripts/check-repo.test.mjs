@@ -2,9 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { validateAllSkills } from "./check-frontmatter.mjs";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 
 test("all present SKILL.md files have valid YAML frontmatter matching folder names", () => {
   const { failures } = validateAllSkills(root);
@@ -90,6 +91,49 @@ test("setup-po-skills, ask-po, wayfind-feature, and grill-feature exist with tra
   for (const r of refs) {
     const rp = join(root, "skills", "product", "setup-po-skills", "references", r);
     assert.ok(existsSync(rp), `Missing reference template ${rp}`);
+  }
+});
+
+test("to-feature-spec, to-stories, triage-backlog, and accept-story exist with required templates", () => {
+  const userSkills = ["to-feature-spec", "to-stories", "triage-backlog", "accept-story"];
+  for (const name of userSkills) {
+    const p = join(root, "skills", "product", name, "SKILL.md");
+    assert.ok(existsSync(p), `Missing ${p}`);
+    const text = readFileSync(p, "utf8");
+    assert.match(text, /disable-model-invocation:\s*true/);
+  }
+  assert.ok(existsSync(join(root, "skills/product/triage-backlog/AGENT-BRIEF.md")));
+  assert.ok(existsSync(join(root, "skills/product/triage-backlog/OUT-OF-SCOPE.md")));
+});
+
+test("all 21 skills in plugin.json exist on disk and are linked in root README.md and bucket READMEs", () => {
+  const plugin = JSON.parse(readFileSync(join(root, ".claude-plugin/plugin.json"), "utf8"));
+  const rootReadme = readFileSync(join(root, "README.md"), "utf8");
+  const productReadme = readFileSync(join(root, "skills/product/README.md"), "utf8");
+  const productivityReadme = readFileSync(join(root, "skills/productivity/README.md"), "utf8");
+
+  const { files } = validateAllSkills(root);
+  assert.equal(files.length, 21);
+
+  for (const relPath of plugin.skills) {
+    const skillMdPath = join(root, relPath, "SKILL.md");
+    assert.ok(existsSync(skillMdPath), `Plugin skill path missing on disk: ${skillMdPath}`);
+    assert.ok(
+      rootReadme.includes(`${relPath}/SKILL.md`),
+      `Root README.md missing link to ${relPath}/SKILL.md`
+    );
+    const skillName = relPath.split("/").pop();
+    if (relPath.startsWith("./skills/product/")) {
+      assert.ok(
+        productReadme.includes(`./${skillName}/SKILL.md`),
+        `skills/product/README.md missing link to ./${skillName}/SKILL.md`
+      );
+    } else if (relPath.startsWith("./skills/productivity/")) {
+      assert.ok(
+        productivityReadme.includes(`./${skillName}/SKILL.md`),
+        `skills/productivity/README.md missing link to ./${skillName}/SKILL.md`
+      );
+    }
   }
 });
 
